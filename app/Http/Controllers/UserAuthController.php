@@ -2,16 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use App\Actions\Auth\LoginUserAction;
-use App\Actions\Auth\LogoutAction;
-use App\Actions\Auth\RegisterUserAction;
+use App\Actions\Auth\Users\LoginUserAction;
+use App\Actions\Auth\Users\LogoutUserAction;
+use App\Actions\Auth\Users\RegisterUserAction;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Auth\LoginRequest;
-use App\Http\Requests\Auth\RegisterRequest;
+use App\Http\Requests\Auth\Users\LoginRequest;
+use App\Http\Requests\Auth\Users\RegisterRequest;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 
-class AuthController extends Controller
+class UserAuthController extends Controller
 {
     public function register(
         RegisterRequest $request,
@@ -47,7 +47,7 @@ class AuthController extends Controller
 
     public function logout(
         Request $request,
-        LogoutAction $logoutAction
+        LogoutUserAction $logoutAction
     ): JsonResponse {
         $logoutAction->execute($request->user());
 
