@@ -1,20 +1,20 @@
 <?php
 
-namespace App\Actions\Auth;
+namespace App\Actions\Auth\Admin;
 
 use App\Models\User;
 use Laravel\Sanctum\PersonalAccessToken;
 
-class LogoutAction
+class AdminLogoutAction
 {
-    public function execute(User $user): void
+    public function execute(User $admin): void
     {
-        $token = $user->currentAccessToken();
+        $token = $admin->currentAccessToken();
 
         if ($token instanceof PersonalAccessToken) {
             $token->delete();
         }
-        
-        $user->delete();
+
+        $admin->delete();
     }
 }
