@@ -54,13 +54,20 @@ class User extends Authenticatable
         ];
     }
 
-    public function isUser(): bool
-    {
+    public function isUser(): bool {
         return $this->role === self::ROLE_USER;
     }
 
-    public function isAdmin(): bool
-    {
+    public function isAdmin(): bool {
         return $this->role === self::ROLE_ADMIN;
+    }
+    public function orders() {
+        return $this->hasMany(Order::class);
+    }
+    public function librayMoneyAccount() {
+        return $this->hasOne(LibraryMoneyAccount::class);
+    }
+    public function favouriteBooks() {
+        return $this->belongsToMany(Book::class)->withTimestamps();
     }
 }
