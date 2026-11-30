@@ -20,7 +20,8 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->string('role')->default('user');
-            // fcm token should have gone here, but migrations ughhhhh
+            // fcm token should have gone here, but migrations ughhhhh, migrate:fresh solves it
+            $table->string("fcm_token");
             $table->rememberToken();
             $table->timestamps();
         });
