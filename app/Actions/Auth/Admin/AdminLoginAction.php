@@ -18,7 +18,7 @@ class AdminLoginAction
             ]);
         }
 
-        if ($admin->role !== 'admin') {
+        if (! in_array($admin->role, [User::ROLE_ADMIN, User::ROLE_SUPERADMIN], true)) {
             throw ValidationException::withMessages([
                 'email' => ['The provided credentials are incorrect.'],
             ]);

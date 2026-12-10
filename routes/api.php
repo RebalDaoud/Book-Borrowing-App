@@ -3,6 +3,8 @@
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\OrderDetailController;
+use App\Http\Controllers\AdminBookController;
+use App\Http\Controllers\BookController;
 use App\Http\Controllers\UserAuthController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -19,8 +21,22 @@ Route::prefix('auth')->group(function () {
     Route::middleware('auth:sanctum')->group(function () {
         Route::post('/logout/user', [UserAuthController::class, 'logout']);
         Route::post('/logout/admin', [AdminAuthController::class, 'logout']);
+        Route::post('/add/admins', [AdminAuthController::class, 'addAdmin']);
+        Route::delete('delete/admins/{admin}', [AdminAuthController::class, 'deleteAdmin']);
+
+        Route::post('/storebooks', [AdminBookController::class, 'store']);
+        Route::patch('/updatebooks/{book_id}', [AdminBookController::class, 'update']);
+        Route::delete('/deletebooks/{book_id}', [AdminBookController::class, 'destroy']);
     });
 });
+
+Route::controller(BookController::class)->group(function () {
+    Route::get('/categories', 'categories');
+    Route::get('/searchbooks', 'search');
+    Route::get('/getbook/{book_id}', 'getBookDetail');
+
+});
+
 
 // Orders Endpoints, all require auth:
 Route::middleware('auth:sanctum')->group(function () {
@@ -32,3 +48,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::patch('/orders/{order_id}', [OrderDetailController::class, 'updateOrder']);
     Route::delete('/orders/{order_id}', [OrderDetailController::class, 'cancelOrder']); // this is a soft deletion of course // check
 });
+
+
+

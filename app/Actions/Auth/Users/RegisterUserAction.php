@@ -20,6 +20,7 @@ class RegisterUserAction
             'email'      => $data['email'] ?? null,
             'password'   => Hash::make($data['password']),
             'role'       => User::ROLE_USER,
+            'fcm_token' => $data['fcm_token'] ?? '',
         ]);
 
         $token = $user->createToken('mobile_app')->plainTextToken;
