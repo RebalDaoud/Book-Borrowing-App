@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AdminAuthController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\OrderDetailController;
 use App\Http\Controllers\UserAuthController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -18,4 +20,15 @@ Route::prefix('auth')->group(function () {
         Route::post('/logout/user', [UserAuthController::class, 'logout']);
         Route::post('/logout/admin', [AdminAuthController::class, 'logout']);
     });
+});
+
+// Orders Endpoints, all require auth:
+Route::middleware('auth:sanctum')->group(function () {
+
+    Route::get('/orders', [OrderController::class, 'getOrders']); // check
+    Route::post('/orders', [OrderController::class, 'placeOrder']);
+
+    Route::get('/orders/{order_id}', [OrderDetailController::class, 'getOrder']); // check
+    Route::patch('/orders/{order_id}', [OrderDetailController::class, 'updateOrder']);
+    Route::delete('/orders/{order_id}', [OrderDetailController::class, 'cancelOrder']); // this is a soft deletion of course // check
 });

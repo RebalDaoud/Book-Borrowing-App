@@ -62,7 +62,7 @@ class User extends Authenticatable
         return $this->role === self::ROLE_ADMIN;
     }
     public function orders() {
-        return $this->hasMany(Order::class);
+        return $this->hasMany(Order::class)->latest();
     }
     public function librayMoneyAccount() {
         return $this->hasOne(LibraryMoneyAccount::class);

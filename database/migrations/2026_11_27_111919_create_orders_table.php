@@ -14,9 +14,9 @@ return new class extends Migration
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
-            $table->enum("status", ["delivered", "cancelled", "pending", "waiting-delivery", "waiting-cash"])->default("pending");
+            $table->enum("status", ["delivered", "cancelled", "pending", "waiting-delivery"])->default("pending");
             $table->timestamp('placed_on')->useCurrent();
-            $table->timestamp('due_date');
+            $table->timestamp('due_date')->nullable();
             $table->decimal("total", 10, 2); // 0 <=
             $table->timestamps();
         });

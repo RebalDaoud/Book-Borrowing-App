@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId("order_id")->nullable()->constrained("orders")->nullOnDelete();
             $table->foreignId("book_id")->nullable()->constrained("books")->nullOnDelete();
             $table->unsignedInteger("copies")->default(1);
-            $table->enum("book_state", ["loaned", "returned"])->default("loaned");
+            $table->enum("book_state", ["loaned", "returned"])->default("loaned"); // I shoould have made this a boolean
             $table->timestamps();
         });
     }
