@@ -16,6 +16,7 @@ class User extends Authenticatable
 
     public const ROLE_USER = 'user';
     public const ROLE_ADMIN = 'admin';
+    public const ROLE_SUPERADMIN = 'superadmin';
 
     /**
      * The attributes that are mass assignable.
@@ -28,7 +29,8 @@ class User extends Authenticatable
         'phone',
         'email',
         'password',
-        'role'
+        'role',
+        'fcm_token'
     ];
 
     /**
@@ -61,6 +63,17 @@ class User extends Authenticatable
     public function isAdmin(): bool {
         return $this->role === self::ROLE_ADMIN;
     }
+
+    public function isSuperAdmin(): bool
+    {
+        return $this->role === self::ROLE_SUPERADMIN;
+    }
+
+    public function hasDashboardAccess(): bool
+    {
+        return $this->isSuperAdmin() || $this->isAdmin();
+    }
+
     public function orders() {
         return $this->hasMany(Order::class);
     }
@@ -68,6 +81,6 @@ class User extends Authenticatable
         return $this->hasOne(LibraryMoneyAccount::class);
     }
     public function favouriteBooks() {
-        return $this->belongsToMany(Book::class)->withTimestamps();
+        return $this->belongsToMany(Book::class, 'book_user')->withTimestamps();
     }
 }
