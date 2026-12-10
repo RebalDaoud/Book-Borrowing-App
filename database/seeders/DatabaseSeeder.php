@@ -17,14 +17,15 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
 
-        $admins = [
+        $superAdmins = [
             [
                 'firstname' => 'Rebal',
                 'lastname' => 'Daoud',
                 'phone' => '+998994291',
                 'email' => 'dawoodrebal@gmail.com',
                 'password' => Hash::make('Password123!'),
-                'role' => User::ROLE_ADMIN,
+                'role' => User::ROLE_SUPERADMIN,
+                'fcm_token' => '',
             ],
 
             [
@@ -33,16 +34,19 @@ class DatabaseSeeder extends Seeder
                 'phone' => '+991114108',
                 'email' => 'battikhpierre@gmail.com',
                 'password' => Hash::make('Password123!'),
-                'role' => User::ROLE_ADMIN,
+                'role' => User::ROLE_SUPERADMIN,
+                'fcm_token' => '',
             ]
         ];
 
-        foreach ($admins as $admin) {
+        foreach ($superAdmins as $superAdmin) {
             User::updateOrCreate(
-                ['email' => $admin['email']],
-                $admin
+                ['email' => $superAdmin['email']],
+                $superAdmin
             );
         }
+
+        $this->call(BookSeeder::class);
 
         // User::factory(10)->create();
 

@@ -6,19 +6,26 @@ use Illuminate\Database\Eloquent\Model;
 
 class Order extends Model
 {
-    protected $fillable = ['user_id', 'total', 'status',];
-
-    protected function casts() {
-    return [
-        'total' => 'decimal:2',
-        'placed_on' => 'datetime',
+    protected $fillable = [
+        'user_id',
+        'total',
+        'status',
     ];
-}
 
-    public function user() {
+    protected function casts()
+    {
+        return [
+            'total' => 'decimal:2',
+            'placed_on' => 'datetime',
+        ];
+    }
+
+    public function user()
+    {
         return $this->belongsTo(User::class);
     }
-    public function details() {
+    public function details()
+    {
         return $this->hasMany(OrderDetails::class);
     }
 }

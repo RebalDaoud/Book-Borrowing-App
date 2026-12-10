@@ -6,15 +6,19 @@ use Illuminate\Database\Eloquent\Model;
 
 class LibraryMoneyAccount extends Model
 {
-    protected $fillable = ["user_id"];
+    protected $fillable = [
+        "user_id"
+    ];
 
-    protected function casts() {
+    protected function casts()
+    {
         return [
             'balance' => 'decimal:2',
         ];
     }
 
-    public function user() {
+    public function user()
+    {
         return $this->belongsTo(User::class);
     }
 }
