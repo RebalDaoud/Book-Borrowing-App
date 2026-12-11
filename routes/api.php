@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AdminBookController;
+use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\UserAuthController;
 use Illuminate\Http\Request;
@@ -13,8 +14,8 @@ Route::get('/user', function (Request $request) {
 
 Route::prefix('auth')->group(function () {
     Route::post('/register/user', [UserAuthController::class, 'register']);
-    Route::post('/login/user', [UserAuthController::class, 'login'])->middleware('throttle:3,1');;
-    Route::post('/login/admin', [AdminAuthController::class, 'login'])->middleware('throttle:3,1');;
+    Route::post('/login/user', [UserAuthController::class, 'login'])->middleware('throttle:3,1');
+    Route::post('/login/admin', [AdminAuthController::class, 'login'])->middleware('throttle:3,1');
 
     Route::middleware('auth:sanctum')->group(function () {
         Route::post('/logout/user', [UserAuthController::class, 'logout']);
@@ -25,6 +26,10 @@ Route::prefix('auth')->group(function () {
         Route::post('/storebooks', [AdminBookController::class, 'store']);
         Route::patch('/updatebooks/{book_id}', [AdminBookController::class, 'update']);
         Route::delete('/deletebooks/{book_id}', [AdminBookController::class, 'destroy']);
+
+        Route::get('/favorites', [FavoriteController::class, 'index']);
+        Route::post('/favorites/{book_id}', [FavoriteController::class, 'store']);
+        Route::delete('/favorites/{book_id}', [FavoriteController::class, 'destroy']);
     });
 });
 
