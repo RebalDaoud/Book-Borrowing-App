@@ -1,7 +1,11 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Models\Book;
+use App\Models\LibraryMoneyAccount;
 use App\Models\Order;
+use App\Models\OrderDetails;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
@@ -37,18 +41,76 @@ class OrderController extends Controller implements HasMiddleware
         }
     }
 
-    public function placeOrder(Request $request)
+    public function placeOrder(Request $request) // ask the Professor if we can change this to a transaction since it's more secure and consistent
     {
+        // check for json body request to document for frontend
+        $validated = $request->validate([
+            'books' => ['required', 'array', 'min:1'],
+            'books.*.book_id' => ['required', 'string', 'distinct', 'exists:books,id'],
+            'books.*.copies' => ['required', 'integer', 'min:1'],
+        ]);
+
         $user = $request->user();
+        $userAccount = $user->librayMoneyAccount;
+        if (!$userAccount) {
+            return response()->json(['error' => 'User balance account not found'], 422);
+        }
+
+        $libraryAccount = LibraryMoneyAccount::whereHas('user', function ($query) {
+            $query->where('role', User::ROLE_SUPERADMIN);
+        })->first();
+        if (!$libraryAccount) {
+            return response()->json(['error' => 'Library balance account is not configured'], 500);
+        }
+
+        $books = Book::whereIn('id', array_column($validated['books'], 'book_id'))
+            ->get()
+            ->keyBy('id');
+        $total = 0;
+
+        foreach ($validated['books'] as $item) {
+            $book = $books->get($item['book_id']);
+            if ($book->number_of_copies < $item['copies']) {
+                return response()->json([
+                    'error' => "Not enough copies available for book {$book->id}",
+                ], 422);
+            }
+
+            $total += (float) $book->price * $item['copies'];
+        }
+
+        if ($userAccount->balance < $total) {
+            return response()->json(['error' => 'Insufficient balance'], 422);
+        }
+
         $order = new Order();
         $order->user_id = $user->id;
-        // Set other order properties as needed, do math, and set due date
-        // + check for balance before placing the order, if not enough balance, return error
-        // check for the availability of the books by comparing the order_details table copies, with the available copies in the books table, if not enough copies, return error
-        // decrement the user's balance, and increment the library's balance accordingly
-        // decrement the copies of the loaned books by the quantity of the order_details table, and update the order_details table to reflect the loaned state
+        $order->status = 'pending';
+        $order->due_date = now()->addDays(7);
+        $order->total = $total;
+        $order->penalty = 0;
+        $order->save();
+        // this should have been a call to a service class, but for the sake of time, I will leave it here
+        foreach ($validated['books'] as $item) {
+            $book = $books->get($item['book_id']);
 
-        return response()->json($order, 201);
+            $detail = new OrderDetails();
+            $detail->book_id = $book->id;
+            $detail->copies = $item['copies'];
+            $detail->book_state = 'loaned';
+            $order->details()->save($detail);
+
+            $book->number_of_copies -= $item['copies'];
+            $book->save();
+        }
+
+        $userAccount->balance -= $total;
+        $userAccount->save();
+
+        $libraryAccount->balance += $total;
+        $libraryAccount->save();
+
+        return response()->json($order->load('details'), 201); // check for the response body to document it for frontend
     }
 
 }
