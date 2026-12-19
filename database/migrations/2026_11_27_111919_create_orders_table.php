@@ -14,10 +14,12 @@ return new class extends Migration
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
-            $table->enum("status", ["delivered", "cancelled", "pending", "waiting-delivery", "waiting-cash"])->default("pending");
+            $table->enum("status", ["delivered", "cancelled", "pending", "waiting-delivery", "closed"])->default("pending");
             $table->timestamp('placed_on')->useCurrent();
-            $table->timestamp('due_date');
+            $table->timestamp('due_date')->nullable();
             $table->decimal("total", 10, 2); // 0 <=
+            $table->decimal("penalty", 10, 2); // 0 <= // to calculate fines on delay of return
+            // $table->boolean("closed")->default(false); // becomes true when the user returns all the books of the corresponding order
             $table->timestamps();
         });
     }

@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AdminAuthController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\OrderDetailController;
 use App\Http\Controllers\AdminBookController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\BookController;
@@ -37,4 +39,20 @@ Route::controller(BookController::class)->group(function () {
     Route::get('/categories', 'categories');
     Route::get('/searchbooks', 'search');
     Route::get('/getbook/{book_id}', 'getBookDetail');
+
 });
+
+
+// Orders Endpoints, all require auth:
+Route::middleware('auth:sanctum')->group(function () {
+
+    Route::get('/orders', [OrderController::class, 'getOrders']); // check
+    Route::post('/orders', [OrderController::class, 'placeOrder']);
+
+    Route::get('/orders/{order_id}', [OrderDetailController::class, 'getOrder']); // check
+    Route::patch('/orders/{order_id}', [OrderDetailController::class, 'updateOrder']);
+    Route::delete('/orders/{order_id}', [OrderDetailController::class, 'cancelOrder']); // this is a soft deletion of course // check
+});
+
+
+

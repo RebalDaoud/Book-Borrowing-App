@@ -6,11 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class Order extends Model
 {
-    protected $fillable = [
-        'user_id',
-        'total',
-        'status',
-    ];
+    protected $fillable = ['user_id', 'status',];
+    protected $hidden = ['created_at', 'updated_at', 'closed'];
+    const CREATED_AT = "placed_on";
 
     protected function casts()
     {
