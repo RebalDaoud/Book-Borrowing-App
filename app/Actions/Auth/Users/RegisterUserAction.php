@@ -3,6 +3,7 @@
 namespace App\Actions\Auth\Users;
 
 use App\Models\User;
+use App\Models\LibraryMoneyAccount;
 use Illuminate\Support\Facades\Hash;
 
 class RegisterUserAction
@@ -22,6 +23,12 @@ class RegisterUserAction
             'role'       => User::ROLE_USER,
             'fcm_token' => $data['fcm_token'] ?? '',
         ]);
+
+        // I added the following:
+        $user->libraryMoneyAccount()->create([
+            'balance' => 0,
+        ]);
+        // end of adds
 
         $token = $user->createToken('mobile_app')->plainTextToken;
 
