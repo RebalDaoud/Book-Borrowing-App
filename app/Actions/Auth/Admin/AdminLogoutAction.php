@@ -9,12 +9,15 @@ class AdminLogoutAction
 {
     public function execute(User $admin): void
     {
-        $token = $admin->currentAccessToken();
+        // commentedd out this:
+        // $token = $admin->currentAccessToken();
 
-        if ($token instanceof PersonalAccessToken) {
-            $token->delete();
-        }
+        // if ($token instanceof PersonalAccessToken) {
+        //     $token->delete();
+        // }
 
-        $admin->delete();
+        // $admin->delete();
+        // added this:
+        $admin->tokens()->delete();
     }
 }

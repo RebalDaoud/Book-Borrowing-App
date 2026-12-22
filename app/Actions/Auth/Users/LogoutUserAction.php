@@ -9,12 +9,15 @@ class LogoutUserAction
 {
     public function execute(User $user): void
     {
-        $token = $user->currentAccessToken();
+        // commented out this:
+        // $token = $user->currentAccessToken();
 
-        if ($token instanceof PersonalAccessToken) {
-            $token->delete();
-        }
-        
-        $user->delete();
+        // if ($token instanceof PersonalAccessToken) {
+        //     $token->delete();
+        // }
+
+        // $user->delete();
+        //added this:
+        $user->tokens()->delete();
     }
 }
