@@ -11,14 +11,11 @@ class UpdateOrderStatusAction
     {
         if ($status === 'waiting-delivery') {
             $this->moveToWaitingDelivery($order);
-        }
-        else if ($status === 'delivered') {
+        } else if ($status === 'delivered') {
             $this->moveToDelivered($order);
-        }
-        else if ($status === 'closed') {
+        } else if ($status === 'closed') {
             $this->closeOrder($order);
-        }
-        else {
+        } else {
             throw new InvalidArgumentException("Invalid order status: {$status}");
         }
 

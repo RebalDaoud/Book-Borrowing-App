@@ -14,21 +14,22 @@ class OrderDetailController extends Controller implements HasMiddleware
 {
     public static function middleware()
     {
-        new Middleware('auth:sanctum');
+        return[ new Middleware('auth:sanctum'),];
     }
 
-    public function getOrder(Request $request, int|string $order_id) {
+    public function getOrder(Request $request, int|string $order_id)
+    {
         $user = $request->user();
-        if($user->isAdmin() || $user->isSuperAdmin()) {
+        if ($user->isAdmin() || $user->isSuperAdmin()) {
             return response()->json(Order::findOrFail($order_id));
-        }
-        else {
+        } else {
             $order = $user->orders()->where('id', $order_id)->firstOrFail();
             return response()->json($order);
         }
     }
 
-    public function updateOrder(Request $request, int|string $order_id, UpdateOrderStatusAction $updateOrderStatus) {
+    public function updateOrder(Request $request, int|string $order_id, UpdateOrderStatusAction $updateOrderStatus)
+    {
         // the update is on the status column, from pending to waiting delivery, and from waiting delivery to delivered, and from delivered to closed(closed means all books have been returned, the simulation is as if the user returns books physically, so the admin himself set the status to closed)
         // due date starts from the moment the order status is set to delivered, and it is set to 7 days by default, probably you need to check the logic of order placing in the OrderController
 
@@ -60,21 +61,22 @@ class OrderDetailController extends Controller implements HasMiddleware
         ], 200);
     }
 
-    public function cancelOrder(Request $request, int|string $order_id, CancelOrderAction $cancelOrder) {
+    public function cancelOrder(Request $request, int|string $order_id, CancelOrderAction $cancelOrder)
+    {
         $user = $request->user();
         $order = Order::findOrFail($order_id);
         if ($order->status === 'cancelled') {
             return response()->json(['error' => 'Order is already cancelled'], 400);
         }
-// this should have gone in a job queue and returned the response immediately, extra admin priveleges, probably won't need it
-        if($order->status !== 'delivered' && ($user->isAdmin() || $user->isSuperAdmin())) {
+        // this should have gone in a job queue and returned the response immediately, extra admin priveleges, probably won't need it
+        if ($order->status !== 'delivered' && ($user->isAdmin() || $user->isSuperAdmin())) {
             $error = $cancelOrder->execute($order);
             if ($error) {
                 return response()->json(['error' => $error], 422);
             }
             return response()->json(['message' => 'Order cancelled successfully'], 204);
         }
-// this should have gone in a job queue and returned the response immediately
+        // this should have gone in a job queue and returned the response immediately
         else if ($user->id === $order->user_id) {
             // soft deletions, only if ( <=24) hours have been passed on the placement of the order, otherwhise user can't cancel
             if ($order->status !== 'delivered' && $order->placed_on->diffInHours(now()) <= 24) {
@@ -84,12 +86,10 @@ class OrderDetailController extends Controller implements HasMiddleware
                     return response()->json(['error' => $error], 422);
                 }
                 return response()->json(['message' => 'Order cancelled successfully'], 204);
-            }
-            else {
+            } else {
                 return response()->json(['error' => 'Cannot cancel order after 24 hours'], 400);
             }
-        }
-        else {
+        } else {
             return response()->json(['error' => 'Unauthorized'], 403);
         }
     }
