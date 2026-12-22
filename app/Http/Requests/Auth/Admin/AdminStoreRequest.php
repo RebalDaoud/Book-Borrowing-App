@@ -18,7 +18,7 @@ class AdminStoreRequest extends FormRequest
         return [
             'firstname' => ['required', 'string', 'max:15'],
             'lastname'  => ['required', 'string', 'max:15'],
-            'phone'      => ['required', 'string', 'max:10', 'unique:users,phone'],
+            'phone'      => ['required', 'string', 'regex:/^[0-9]{10}$/', 'unique:users,phone'],
             'email'      => ['required', 'string', 'email', 'max:150', 'unique:users,email'],
             'password'   => ['required', 'string', 'min:8', 'confirmed'],
             'role'       => ['nullable', 'string', Rule::in([User::ROLE_ADMIN])],
