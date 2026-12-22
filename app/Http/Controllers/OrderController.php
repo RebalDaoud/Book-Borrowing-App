@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Models\Book;
 use App\Models\LibraryMoneyAccount;
 use App\Models\Order;
@@ -16,7 +17,7 @@ class OrderController extends Controller implements HasMiddleware
 
     public static function middleware()
     {
-        return new Middleware('auth:sanctum');
+        return[ new Middleware('auth:sanctum'),];
     }
 
     public function getOrders(Request $request)
@@ -32,8 +33,7 @@ class OrderController extends Controller implements HasMiddleware
                 ->orderByDesc('id')
                 ->cursorPaginate(15);
             return response()->json($orders);
-        }
-        else {
+        } else {
             $orders = $user->orders()
                 ->orderByDesc('id')
                 ->cursorPaginate(15);
@@ -51,7 +51,7 @@ class OrderController extends Controller implements HasMiddleware
         ]);
 
         $user = $request->user();
-        $userAccount = $user->librayMoneyAccount;
+        $userAccount = $user->libraryMoneyAccount;
         if (!$userAccount) {
             return response()->json(['error' => 'User balance account not found'], 422);
         }
@@ -112,5 +112,4 @@ class OrderController extends Controller implements HasMiddleware
 
         return response()->json($order->load('details'), 201); // check for the response body to document it for frontend
     }
-
 }

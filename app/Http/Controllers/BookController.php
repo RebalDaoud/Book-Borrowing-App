@@ -34,6 +34,7 @@ class BookController extends Controller
 
         return response()->json([
             'status' => true,
+            'total' => $books->total(),
             'data' => BookCardResource::collection($books->items()),
         ], 200);
     }
