@@ -31,7 +31,7 @@ class OrderController extends Controller implements HasMiddleware
             $orders = $query
                 ->orderByDesc('created_at')
                 ->orderByDesc('id')
-                ->cursorPaginate(15);
+                ->cursorPaginate(15); // it's not rational to get them all at once
             return response()->json($orders);
         } else {
             $orders = $user->orders()
@@ -48,6 +48,7 @@ class OrderController extends Controller implements HasMiddleware
             'books' => ['required', 'array', 'min:1'],
             'books.*.book_id' => ['required', 'string', 'distinct', 'exists:books,id'],
             'books.*.copies' => ['required', 'integer', 'min:1'],
+            'delivery_location' => ['required', 'string'],
         ]);
 
         $user = $request->user();
@@ -88,6 +89,7 @@ class OrderController extends Controller implements HasMiddleware
         $order->status = 'pending';
         $order->due_date = now()->addDays(7);
         $order->total = $total;
+        $order->delivery_location = $validated['delivery_location'];
         $order->penalty = 0;
         $order->save();
         // this should have been a call to a service class, but for the sake of time, I will leave it here
