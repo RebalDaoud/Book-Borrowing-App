@@ -80,7 +80,7 @@ class User extends Authenticatable
     public function orders() {
         return $this->hasMany(Order::class)->latest();
     }
-    public function librayMoneyAccount(): HasOne
+    public function libraryMoneyAccount(): HasOne
     {
         return $this->hasOne(LibraryMoneyAccount::class);
     }

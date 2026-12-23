@@ -42,7 +42,8 @@ Route::controller(BookController::class)->group(function () {
 
 });
 
-
+// PIERRE: notifications, report for user, account management for suoer admins
+// REBAL: OTP, forgot password, admin report
 // Orders Endpoints, all require auth:
 Route::middleware('auth:sanctum')->group(function () {
 
