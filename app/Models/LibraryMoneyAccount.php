@@ -7,7 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 class LibraryMoneyAccount extends Model
 {
     protected $fillable = [
-        "user_id"
+        "user_id",
+        "balance",
     ];
 
     protected function casts()
