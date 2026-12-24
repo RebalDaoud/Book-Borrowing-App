@@ -21,7 +21,7 @@ class DatabaseSeeder extends Seeder
             [
                 'firstname' => 'Rebal',
                 'lastname' => 'Daoud',
-                'phone' => '+998994291',
+                'phone' => '0998994291',
                 'email' => 'dawoodrebal@gmail.com',
                 'password' => Hash::make('Password123!'),
                 'role' => User::ROLE_SUPERADMIN,
@@ -31,7 +31,7 @@ class DatabaseSeeder extends Seeder
             [
                 'firstname' => 'Pierre',
                 'lastname' => 'Battikh',
-                'phone' => '+991114108',
+                'phone' => '0991114108',
                 'email' => 'battikhpierre@gmail.com',
                 'password' => Hash::make('Password123!'),
                 'role' => User::ROLE_SUPERADMIN,
