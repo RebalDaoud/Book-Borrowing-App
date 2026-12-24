@@ -26,8 +26,9 @@ class RegisterUserAction
 
         // I added the following:
         $user->libraryMoneyAccount()->create([
-            'balance' => 0,
+            'balance' => 0.00,
         ]);
+
         // end of adds
 
         $token = $user->createToken('mobile_app')->plainTextToken;

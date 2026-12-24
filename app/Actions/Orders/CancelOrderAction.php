@@ -10,7 +10,7 @@ class CancelOrderAction
 {
     public function execute(Order $order): ?string
     {
-        $userAccount = $order->user?->librayMoneyAccount;
+        $userAccount = $order->user->libraryMoneyAccount;
         if (!$userAccount) {
             return 'User balance account not found';
         }

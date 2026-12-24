@@ -28,22 +28,27 @@ class DatabaseSeeder extends Seeder
                 'fcm_token' => '',
             ],
 
-            [
-                'firstname' => 'Pierre',
-                'lastname' => 'Battikh',
-                'phone' => '0991114108',
-                'email' => 'battikhpierre@gmail.com',
-                'password' => Hash::make('Password123!'),
-                'role' => User::ROLE_SUPERADMIN,
-                'fcm_token' => '',
-            ]
+            // [
+            //     'firstname' => 'Pierre',
+            //     'lastname' => 'Battikh',
+            //     'phone' => '0991114108',
+            //     'email' => 'battikhpierre@gmail.com',
+            //     'password' => Hash::make('Password123!'),
+            //     'role' => User::ROLE_SUPERADMIN,
+            //     'fcm_token' => '',
+            // ]
         ];
 
         foreach ($superAdmins as $superAdmin) {
-            User::updateOrCreate(
+            $user = User::updateOrCreate(
                 ['email' => $superAdmin['email']],
                 $superAdmin
             );
+
+            $user->libraryMoneyAccount()->create([
+                'balance' => 0,
+            ]);
+
         }
 
         $this->call(BookSeeder::class);
