@@ -40,12 +40,12 @@ class ListBooksAction
         ]);
 
         if (!empty($filters['search']) && is_string($filters['search'])) {
-            $term = trim($filters['search']);
+            $term = mb_strtolower(trim($filters['search'], 'UTF-8'));
             if ($term !== '') {
                 $query->where(function (Builder $q) use ($term): void {
-                    $q->where('title', 'like', "%{$term}%")
-                        ->orWhere('author', 'like', "%{$term}%")
-                        ->orWhere('id', 'like', "%{$term}%");
+                    $q->whereRaw('LOWER(title) LIKE ?', ["%{$term}%"])
+                        ->orWhereRaw('LOWER(author) LIKE ?', ["%{$term}%"])
+                        ->orWhereRaw('LOWER(id) LIKE ?', ["%{$term}%"]);
                 });
             }
         }
