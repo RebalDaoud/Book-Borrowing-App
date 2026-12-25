@@ -7,6 +7,7 @@ use App\Http\Controllers\AdminBookController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\UserAuthController;
+use App\Http\Controllers\MoneyAccountController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -47,12 +48,14 @@ Route::controller(BookController::class)->group(function () {
 // Orders Endpoints, all require auth:
 Route::middleware('auth:sanctum')->group(function () {
 
-    Route::get('/orders', [OrderController::class, 'getOrders']); // check
+    Route::patch('/money-accounts/{user_id}/deposits', [MoneyAccountController::class, 'deposit']);
+
+    Route::get('/orders', [OrderController::class, 'getOrders']);
     Route::post('/orders', [OrderController::class, 'placeOrder']);
 
-    Route::get('/orders/{order_id}', [OrderDetailController::class, 'getOrder']); // check
+    Route::get('/orders/{order_id}', [OrderDetailController::class, 'getOrder']);
     Route::patch('/orders/{order_id}', [OrderDetailController::class, 'updateOrder']);
-    Route::delete('/orders/{order_id}', [OrderDetailController::class, 'cancelOrder']); // this is a soft deletion of course // check
+    Route::delete('/orders/{order_id}', [OrderDetailController::class, 'cancelOrder']); // this is a soft deletion of course
 });
 
 
