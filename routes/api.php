@@ -8,6 +8,7 @@ use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\UserAuthController;
 use App\Http\Controllers\MoneyAccountController;
+use App\Http\Controllers\ReportController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -47,6 +48,10 @@ Route::controller(BookController::class)->group(function () {
 // REBAL: OTP, forgot password, admin report
 // Orders Endpoints, all require auth:
 Route::middleware('auth:sanctum')->group(function () {
+
+// REBAL USE THIS CONTROLLER FOR REPORTS
+    Route::get('reports/users', [ReportController::class, 'getUserReport']);
+    Route::get('reports/admins', [ReportController::class, 'getAdminReport']);
 
     Route::patch('/money-accounts/{user_id}/deposits', [MoneyAccountController::class, 'deposit']);
 
