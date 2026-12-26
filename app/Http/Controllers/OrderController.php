@@ -10,6 +10,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
+use Illuminate\Support\Carbon;
 
 
 class OrderController extends Controller implements HasMiddleware
@@ -49,6 +50,7 @@ class OrderController extends Controller implements HasMiddleware
             'books.*.book_id' => ['required', 'string', 'distinct', 'exists:books,id'],
             'books.*.copies' => ['required', 'integer', 'min:1'],
             'delivery_location' => ['required', 'string'],
+            'due_date' => ['required', 'date_format:Y-m-d', 'after_or_equal:today', 'before_or_equal:+2 months'],
         ]);
 
         $user = $request->user();
@@ -87,7 +89,7 @@ class OrderController extends Controller implements HasMiddleware
         $order = new Order();
         $order->user_id = $user->id;
         $order->status = 'pending';
-        $order->due_date = now()->addDays(7);
+        $order->due_date = Carbon::parse($validated['due_date'])->endOfDay(); // ->addDays(1);
         $order->total = $total;
         $order->delivery_location = $validated['delivery_location'];
         $order->penalty = 0;
