@@ -39,7 +39,7 @@ class UpdateOrderStatusAction
         }
 
         $order->status = 'delivered';
-        $order->due_date = now()->addDays(7);
+        // $order->due_date = now()->addDays(7);
         $order->save();
     }
 

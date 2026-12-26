@@ -30,4 +30,20 @@ class MoneyAccountController extends Controller
             return response()->json(['message' => 'Unauthorized'], 403);
         }
     }
+
+    public function getBalance(Request $request, int $user_id) {
+        $user = $request->user();
+        if(($user->isAdmin() || $user->isSuperAdmin()) || $user->id === $user_id) {
+            $moneyAccount = LibraryMoneyAccount::where('user_id', $user_id)->first();
+            if(!$moneyAccount) {
+                return response()->json(["message" => "account does not exist"], 404);
+            }
+            return response()->json([
+                "balance" => $moneyAccount->balance
+            ], 200);
+        }
+        else {
+            return response()->json(['message' => 'Unauthorized'], 403);
+        }
+    }
 }
