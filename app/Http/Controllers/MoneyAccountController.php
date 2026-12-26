@@ -34,8 +34,12 @@ class MoneyAccountController extends Controller
     public function getBalance(Request $request, int $user_id) {
         $user = $request->user();
         if(($user->isAdmin() || $user->isSuperAdmin()) || $user->id === $user_id) {
+            $moneyAccount = LibraryMoneyAccount::where('user_id', $user_id)->first();
+            if(!$moneyAccount) {
+                return response()->json(["message" => "account does not exist"], 404);
+            }
             return response()->json([
-                "balance" => LibraryMoneyAccount::where('user_id', $user_id)->first()->balance
+                "balance" => $moneyAccount->balance
             ], 200);
         }
         else {
