@@ -30,4 +30,16 @@ class MoneyAccountController extends Controller
             return response()->json(['message' => 'Unauthorized'], 403);
         }
     }
+
+    public function getBalance(Request $request, int $user_id) {
+        $user = $request->user();
+        if(($user->isAdmin() || $user->isSuperAdmin()) || $user->id === $user_id) {
+            return response()->json([
+                "balance" => LibraryMoneyAccount::where('user_id', $user_id)->first()->balance
+            ], 200);
+        }
+        else {
+            return response()->json(['message' => 'Unauthorized'], 403);
+        }
+    }
 }
