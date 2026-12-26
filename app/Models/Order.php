@@ -15,6 +15,7 @@ class Order extends Model
         return [
             'total' => 'decimal:2',
             'placed_on' => 'datetime',
+            'due_date' => 'datetime',
         ];
     }
 

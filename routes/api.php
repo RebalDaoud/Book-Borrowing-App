@@ -50,8 +50,8 @@ Route::controller(BookController::class)->group(function () {
 Route::middleware('auth:sanctum')->group(function () {
 
 // REBAL USE THIS CONTROLLER FOR REPORTS
-    Route::get('reports/users', [ReportController::class, 'getUserReport']);
-    Route::get('reports/admins', [ReportController::class, 'getAdminReport']);
+    Route::get('/reports/users', [ReportController::class, 'getUserReport']);
+    Route::get('/reports/admins', [ReportController::class, 'getAdminReport']);
 
     Route::patch('/money-accounts/{user_id}/deposits', [MoneyAccountController::class, 'deposit']);
 
