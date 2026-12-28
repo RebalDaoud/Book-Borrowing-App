@@ -60,6 +60,8 @@ class UpdateOrderStatusAction
                 }
             }
         }
+        // background task that runs daily???
+        
         $dueDate = $order->due_date;
         $overdueSeconds = now()->getTimestamp() - $dueDate->getTimestamp();
         $overdueDays = max(0, (int) floor($overdueSeconds / 86400));

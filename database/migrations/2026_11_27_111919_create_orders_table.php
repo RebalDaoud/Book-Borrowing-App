@@ -19,7 +19,7 @@ return new class extends Migration
             $table->timestamp('due_date')->nullable();
             $table->text("delivery_location"); // not null to know where to deliver
             $table->decimal("total", 10, 2); // 0 <=
-            $table->decimal("penalty", 10, 2); // 0 <= // to calculate fines on delay of return
+            $table->decimal("penalty", 10, 2)->default(0); // 0 <= // to calculate fines on delay of return
             // $table->boolean("closed")->default(false); // becomes true when the user returns all the books of the corresponding order
             $table->timestamps();
         });
