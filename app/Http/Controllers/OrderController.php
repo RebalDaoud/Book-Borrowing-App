@@ -30,7 +30,7 @@ class OrderController extends Controller implements HasMiddleware
                 $query->where('status', $request->query('status'));
             }
             $orders = $query
-                ->orderByDesc('created_at')
+                ->orderBy('created_at', 'asc')
                 ->orderByDesc('id')
                 ->cursorPaginate(15); // it's not rational to get them all at once
             return response()->json($orders);
