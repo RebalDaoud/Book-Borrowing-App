@@ -52,6 +52,11 @@ class DatabaseSeeder extends Seeder
         }
 
         $this->call(BookSeeder::class);
+        $this->call([
+            UserSeeder::class,
+            OrderSeeder::class,
+            OrderDetailsSeeder::class,
+        ]);
 
         // User::factory(10)->create();
 
