@@ -30,9 +30,29 @@ class OrderController extends Controller implements HasMiddleware
                 $query->where('status', $request->query('status'));
             }
             $orders = $query
+                ->with([
+                    'user:id,firstname,lastname,phone',
+                    'details:id,order_id,book_id,copies',
+                    'details.book:id,title',
+                ])
                 ->orderBy('created_at', 'asc')
                 ->orderByDesc('id')
                 ->cursorPaginate(15); // it's not rational to get them all at once
+
+            $orders->through(function (Order $order): Order {
+                $user = $order->user;
+                $order->setRelation('user', $user ? collect([
+                    'username' => trim("{$user->firstname} {$user->lastname}"),
+                    'phone' => $user->phone,
+                ]) : null);
+                $order->setRelation('details', $order->details->map(fn (OrderDetails $detail): array => [
+                    'title' => $detail->book?->title,
+                    'copies' => (int) $detail->copies,
+                ]));
+
+                return $order;
+            });
+
             return response()->json($orders);
         } else {
             $orders = $user->orders()

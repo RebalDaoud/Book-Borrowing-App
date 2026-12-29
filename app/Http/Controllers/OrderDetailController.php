@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Actions\Orders\CancelOrderAction;
 use App\Actions\Orders\UpdateOrderStatusAction;
 use App\Models\Order;
+use App\Models\OrderDetails;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
@@ -21,7 +22,23 @@ class OrderDetailController extends Controller implements HasMiddleware
     {
         $user = $request->user();
         if ($user->isAdmin() || $user->isSuperAdmin()) {
-            return response()->json(Order::findOrFail($order_id));
+            $order = Order::with([
+                'user:id,firstname,lastname,phone',
+                'details:id,order_id,book_id,copies',
+                'details.book:id,title',
+            ])->findOrFail($order_id);
+
+            $orderUser = $order->user;
+            $order->setRelation('user', $orderUser ? collect([
+                'username' => trim("{$orderUser->firstname} {$orderUser->lastname}"),
+                'phone' => $orderUser->phone,
+            ]) : null);
+            $order->setRelation('details', $order->details->map(fn (OrderDetails $detail): array => [
+                'title' => $detail->book?->title,
+                'copies' => (int) $detail->copies,
+            ]));
+
+            return response()->json($order);
         } else {
             $order = $user->orders()->where('id', $order_id)->firstOrFail();
             return response()->json($order);
