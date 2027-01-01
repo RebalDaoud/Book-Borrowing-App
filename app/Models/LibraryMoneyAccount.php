@@ -10,6 +10,12 @@ class LibraryMoneyAccount extends Model
         "user_id",
         "balance",
     ];
+    protected $hidden = [
+        "id",
+        "user_id",
+        "created_at",
+        "updated_at",
+    ];
 
     protected function casts()
     {
