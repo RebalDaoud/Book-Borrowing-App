@@ -10,6 +10,7 @@ use App\Http\Controllers\OtpAuthController;
 use App\Http\Controllers\UserAuthController;
 use App\Http\Controllers\MoneyAccountController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\DashBoardController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -23,7 +24,7 @@ Route::prefix('auth')->group(function () {
     Route::post('/login/admin', [AdminAuthController::class, 'login'])->middleware('throttle:3,1');
     Route::post('/forgot-password', [OtpAuthController::class, 'forgotPassword'])->middleware('throttle:5,1');
     Route::post('/verify-reset-otp', [OtpAuthController::class, 'verifyResetOtp'])->middleware('throttle:3,1');
-    
+
     Route::middleware('auth:sanctum')->group(function () {
         Route::post('/reset-password', [OtpAuthController::class, 'resetPassword'])->middleware('throttle:5,1');
         Route::post('/logout/user', [UserAuthController::class, 'logout']);
@@ -55,6 +56,9 @@ Route::middleware('auth:sanctum')->group(function () {
 // REBAL USE THIS CONTROLLER FOR REPORTS
     Route::get('/reports/users', [ReportController::class, 'getUserReport']);
     Route::get('/reports/admins', [ReportController::class, 'getAdminReport']);
+
+    Route::get('/users', [DashBoardController::class, 'getUsers']);
+    Route::get('/admins', [DashBoardController::class, 'getAdmins']);
 
     Route::patch('/money-accounts/{user_id}/deposits', [MoneyAccountController::class, 'deposit']);
     Route::get('/money-accounts/{user_id}', [MoneyAccountController::class, 'getBalance']);
